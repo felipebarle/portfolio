@@ -71,7 +71,6 @@ a{color:inherit}
 .fi.doc .lk{position:absolute;inset:0;display:grid;place-items:center;color:#3636E6}.fi.doc .lk svg{width:34px;height:34px}
 .fi.app{width:72px;height:72px;margin-block:5px;border-radius:19px;background:linear-gradient(160deg,#6BE58A,#1F9E45);color:#fff;display:grid;place-items:center;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.45),inset 0 -2px 0 rgba(0,0,0,.15)}
 .fi.app svg{width:46px;height:46px}
-.fi.app.play{background:linear-gradient(160deg,#FF7A7A,#D9343F)}
 .ic:hover .fi{scale:1.06}
 .ic:hover .fi.folder .pp{translate:0 -6px}
 .ic.sel .lb{background:var(--pop);color:var(--ink-pop);text-shadow:none}
@@ -115,7 +114,6 @@ a{color:inherit}
 .tb .back{display:none}
 .wb{flex:1;min-height:0;overflow:auto;padding:22px 24px 26px;overscroll-behavior:contain}
 .win::after{content:"";position:absolute;right:4px;bottom:4px;width:12px;height:12px;pointer-events:none;opacity:.45;background:linear-gradient(135deg,transparent 45%,currentColor 45% 52%,transparent 52% 66%,currentColor 66% 73%,transparent 73%)}
-.win[data-id=show] .wb{display:flex;flex-direction:column;padding:14px 16px 16px}
 .win.max{left:12px!important;top:44px!important;width:calc(100vw - 24px)!important;height:calc(100% - 160px)!important}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .gal figure{margin:0;flex:none;scroll-snap-align:start}
@@ -173,20 +171,6 @@ a{color:inherit}
 .sn-msg span{font-size:15px;opacity:.9;max-width:26ch}
 .sn-msg .btn{margin-top:8px;color:var(--ink-pop)}
 .sn-help{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
-.ss{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
-.ss-stage{position:relative;flex:1;min-height:150px;border-radius:12px;overflow:hidden;background:#14142B}
-.ss-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;opacity:0;transition:opacity .6s}
-.ss-stage img.on{opacity:1}
-.ss-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
-.ss-bar i{display:block;height:100%;width:0;background:#FFDA3A}
-.ss-bar i.run{transition:width var(--d,3.5s) linear;width:100%}
-.ss-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ss-info h3{margin:0;font-size:16px;line-height:1.2}
-.ss-info p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
-.ss-ctl{display:flex;align-items:center;gap:8px}
-.ss-ctl button.r{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:15px;display:grid;place-items:center}
-.ss-ctl button.r:hover{background:var(--pop);border-color:var(--pop);color:var(--ink-pop)}
-.ss-ctl output{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
 .empty{text-align:center;padding:10px 0;color:var(--muted)}
 .empty svg{width:64px;height:64px;margin:0 auto 10px;color:var(--muted)}
 </style>
@@ -244,7 +228,7 @@ const PIEZAS=[
  {id:'kites-sls',label:'Kites SLS 2027.pdf',title:'Catálogo Kites SLS 2027',client:'Tobalcenter',format:'Catálogo PDF, 5 páginas',kind:'pdf',thumb:'t-kites.webp',x:78,y:50,
   desc:'Catálogo con los kites Duotone Rebel SLS y Evo SLS: descripción, colores disponibles, tabla de medidas y precios, accesorios y datos de contacto de la tienda.',
   imgs:[['kites-1.webp',900,1273,'Portada'],['kites-2.webp',900,1273,'Kite Rebel SLS'],['kites-3.webp',900,1273,'Kite Evo SLS'],['kites-4.webp',900,1273,'Accesorios'],['kites-5.webp',900,1273,'Contacto']]},
- {id:'goalment',show:1,label:'Goalment',title:'Goalment · Presentación de jugador',client:'Goalment',format:'Presentación, 9 slides · ES, EN e IT',kind:'folder',thumb:'t-goalment.webp',x:78,y:15,
+ {id:'goalment',label:'Goalment',title:'Goalment · Presentación de jugador',client:'Goalment',format:'Presentación, 9 slides · ES, EN e IT',kind:'folder',thumb:'t-goalment.webp',x:78,y:15,
   desc:'Presentación de jugador para clubes: perfil, trayectoria, estadísticas, rendimiento por temporada y estilo de juego, con la identidad de la agencia.',
   imgs:['Portada','Perfil con datos clave','Sobre el jugador','Trayectoria','Temporada actual','Rendimiento total','Rendimiento por temporada','Estilo de juego','Video, estadísticas y contacto'].map((c,i)=>[`goalment-${i+1}.webp`,1200,675,c])},
  {id:'euforia',label:'Euforia',title:'Revista Euforia',format:'Tapas de revista · ediciones 02 y 03',kind:'folder',thumb:'t-euforia-03.webp',x:12,y:80,
@@ -286,18 +270,16 @@ const ICONS=[
  {id:'leeme',label:'LEEME.txt',kind:'txt',x:9,y:12},
  ...PIEZAS.map(p=>({id:p.id,label:p.label,kind:p.kind,img:p.thumb,second:p.imgs[1]?.[0],x:p.x,y:p.y})),
  {id:'snake',label:'Snake',kind:'app',x:50,y:68,deskOnly:true},
- {id:'show',label:'Presentación',kind:'app',icon:'play',x:63,y:66,deskOnly:true},
  {id:'behance',label:'Más en Behance',kind:'link',x:89,y:76,href:BE}
 ];
 let saved={};try{saved=JSON.parse(localStorage.getItem('fb-desk')||'{}')}catch(e){}
 const FOLDER='<svg viewBox="0 0 88 70" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h22l6 6h44a4 4 0 0 1 4 4v50a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#E9B10A"/></svg>';
 const FRONT='<svg viewBox="0 0 88 70" aria-hidden="true" style="z-index:2"><path d="M2 26a4 4 0 0 1 4-4h76a4 4 0 0 1 4 4l-2 38a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#FFDA3A"/><path d="M6 25.5h76" stroke="#FFF1A8" stroke-width="1.5"/></svg>';
 const SNK='<path d="M8 22c0-3 2.5-4.5 5-4.5h6c2.5 0 4-1.5 4-3.5s-1.5-3.5-4-3.5h-5"/><circle cx="11.5" cy="10.5" r="3" fill="currentColor" stroke="none"/><path d="M8 22c0 2 1.5 3.5 4 3.5h10"/><circle cx="25" cy="25.5" r="1.6" fill="#FFDA3A" stroke="none"/>';
-const PLAY='<rect x="4" y="7" width="24" height="18" rx="2.5"/><path d="M13.5 12v8l7-4z" fill="currentColor"/>';
 const im=f=>`<img src="img/${f}" alt="" loading="lazy" decoding="async">`;
 const thHTML=o=>{
   if(o.kind==='folder')return `<span class="fi folder">${FOLDER}<span class="pp b"></span><span class="pp">${im(o.img)}</span>${FRONT}</span>`;
-  if(o.kind==='app')return o.icon==='play'?`<span class="fi app play">${ic(PLAY)}</span>`:`<span class="fi app">${ic(SNK)}</span>`;
+  if(o.kind==='app')return `<span class="fi app">${ic(SNK)}</span>`;
   if(o.kind==='txt')return `<span class="fi doc"><span class="pg"></span><span class="lines"></span><span class="ear"></span><span class="tag txt">TXT</span></span>`;
   if(o.kind==='link')return `<span class="fi doc"><span class="pg"></span><span class="lk">${ic(I.link)}</span><span class="ear"></span><span class="tag">WEB</span></span>`;
   return `<span class="fi doc"><span class="pg">${im(o.img)}</span><span class="ear"></span><span class="tag ${o.kind==='pdf'?'pdf':''}">${o.kind==='pdf'?'PDF':(o.label.split('.').pop()||'IMG').toUpperCase()}</span></span>`;
@@ -354,7 +336,6 @@ const W={
  experiencia:{t:'Experiencia',w:560,html:()=>`<ol class="tl"><li><span class="when">Ago 2018 — hoy</span><h4>Diseñador gráfico freelance</h4><span class="org">Clientes propios</span><ul><li>Contenido para redes, branding, presentaciones y media kits.</li><li>Presentaciones de jugadores para Goalment, y catálogos e historias de producto para Tobalcenter.</li></ul></li><li><span class="when">Ago 2022 — mar 2026</span><h4>Transit Analyst</h4><span class="org">Ready Set</span><ul><li>Seguimiento de datos a lo largo de flujos de producción, resolviendo inconsistencias.</li><li>Controles de calidad y verificación de la información procesada.</li></ul></li><li><span class="when">Ago 2021 — ago 2022</span><h4>Uploader</h4><span class="org">Ready Set</span><ul><li>Carga y gestión de datasets, ordenando la información para su procesamiento.</li></ul></li><li><span class="when">Dic 2020 — ago 2021</span><h4>Tagger</h4><span class="org">Ready Set</span><ul><li>Clasificación y etiquetado de información, con control de precisión.</li></ul></li></ol>`},
  contacto:{t:'Contacto',w:520,html:()=>`<p class="lead">¿Tenés un proyecto? Escribime.</p><div class="mail"><strong id="mail">barletta.feli@gmail.com</strong><button class="btn" type="button" id="copy">Copiar mail</button></div><div class="row"><a class="btn y" href="${WA}" target="_blank" rel="noopener">${wa24}WhatsApp</a><a class="btn" href="${BE}" target="_blank" rel="noopener">Behance ↗</a><a class="btn" href="https://www.linkedin.com/in/felipebarletta25/" target="_blank" rel="noopener">LinkedIn ↗</a></div>`,init:copyInit},
  snake:{t:'Snake',w:448,html:()=>`<div class="sn-top"><span>Caras comidas <b id="sc">0</b></span><span>Récord <b id="bs">0</b></span></div><div class="sn-wrap"><canvas id="sn" width="400" height="400" aria-label="Juego de la víbora"></canvas><div class="sn-msg" id="msg"></div></div><p class="sn-help">Flechas o WASD para moverte · Espacio para pausar</p>`,init:snakeInit},
- show:{t:'Presentación',w:560,h:430,html:()=>`<div class="ss"><div class="ss-stage" id="ssst" aria-live="polite"><img alt=""><img alt=""><div class="ss-bar"><i id="ssbar"></i></div></div><div class="ss-info"><div><h3 id="sst"></h3><p id="ssc"></p></div><div class="ss-ctl"><button class="r" type="button" id="ssp" aria-label="Anterior">←</button><button class="r" type="button" id="ssx" aria-label="Pausar">❚❚</button><button class="r" type="button" id="ssn" aria-label="Siguiente">→</button><output id="sso"></output><button class="btn y" type="button" id="sso2">Abrir proyecto</button></div></div></div>`,init:showInit},
  papelera:{t:'Papelera',w:420,html:()=>`<div class="empty">${ic(I.trash)}<p class="lead" style="margin-bottom:6px">La papelera está vacía.</p><p style="margin:0 auto">Los bocetos que no llegan a la versión final se quedan acá, y de acá no salen.</p></div>`}
 };
 PIEZAS.forEach(p=>W[p.id]={t:p.title,w:880,html:()=>`<div class="gal" tabindex="0" aria-label="Imágenes de ${esc(p.title)}">${p.imgs.map((m,i)=>`<figure><img src="img/${m[0]}" width="${m[1]}" height="${m[2]}" alt="${esc(p.title)}: ${esc(m[3])}" ${i>1?'loading="lazy"':''} decoding="async"><figcaption>${i+1}. ${esc(m[3])}</figcaption></figure>`).join('')}</div>${p.imgs.length>1?`<div class="gnav"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button><output>1 / ${p.imgs.length}</output></div>`:''}<div class="meta"><div><h3>${esc(p.title)}</h3><dl>${p.client?`<dt>Cliente</dt><dd>${esc(p.client)}</dd>`:''}<dt>Formato</dt><dd>${esc(p.format)}</dd></dl></div><p>${esc(p.desc)}</p></div>`,init:galInit});
@@ -447,30 +428,6 @@ function snakeInit(el){
   reset();face.onload=draw;draw();
   show('Snake','Comete mis caras sin chocar contra los bordes.','Jugar');
 }
-function showInit(el){
-  const all=[];PIEZAS.forEach(p=>p.imgs.slice(0,p.show||p.imgs.length).forEach(m=>all.push({p,src:'img/'+m[0],cap:m[3]})));
-  const imgs=[...el.querySelectorAll('#ssst img')],bar=el.querySelector('#ssbar'),t=el.querySelector('#sst'),c=el.querySelector('#ssc'),o=el.querySelector('#sso'),px=el.querySelector('#ssx');
-  const D=3500;let i=-1,front=0,timer=0,playing=true;
-  const pre=n=>{const im=new Image();im.src=all[(n+all.length)%all.length].src};
-  const show=n=>{
-    i=(n+all.length)%all.length;const it=all[i];
-    front=1-front;const a=imgs[front],b=imgs[1-front];
-    a.onload=()=>{a.classList.add('on');b.classList.remove('on')};a.src=it.src;a.alt=it.p.title+': '+it.cap;if(a.complete)a.onload();
-    t.textContent=it.p.title;c.textContent=(it.p.client?it.p.client+' · ':'')+it.cap;o.textContent=(i+1)+' / '+all.length;
-    pre(i+1);bar.classList.remove('run');void bar.offsetWidth;
-    clearTimeout(timer);
-    if(playing&&!reduce){el.style.setProperty('--d',D+'ms');bar.classList.add('run')}
-    if(playing)timer=setTimeout(tick,D);
-  };
-  const tick=()=>{if(!el.isConnected)return;show(i+1)};
-  const setPlay=v=>{playing=v;px.textContent=v?'❚❚':'▶';px.setAttribute('aria-label',v?'Pausar':'Reproducir');show(i)};
-  el.querySelector('#ssn').onclick=()=>show(i+1);
-  el.querySelector('#ssp').onclick=()=>show(i-1);
-  px.onclick=()=>setPlay(!playing);
-  el.querySelector('#sso2').onclick=()=>openWin(all[i].p.id);
-  el.querySelector('#ssst').addEventListener('click',()=>openWin(all[i].p.id));
-  show(0);
-}
 function copyInit(el){
   const cp=el.querySelector('#copy'),m=el.querySelector('#mail');
   cp.onclick=()=>{const sel=()=>{const r=document.createRange();r.selectNodeContents(m);const s=getSelection();s.removeAllRanges();s.addRange(r)};try{navigator.clipboard.writeText(m.textContent).then(()=>{cp.textContent='Copiado';setTimeout(()=>cp.textContent='Copiar mail',1600)},sel)}catch(e){sel()}};
@@ -500,7 +457,7 @@ tick();setInterval(tick,20000);
 /* Inicio: abrir lo que pida el link, o el LEEME en la compu */
 const hint=document.getElementById('hint');
 const h=location.hash.slice(1);
-if(W[h])openWin(h);else if(!mobile())openWin('show');
+openWin('leeme');if(W[h]&&h!=='leeme')openWin(h);
 }
 </script>
 </body>
