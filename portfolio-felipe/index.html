@@ -104,7 +104,7 @@ a{color:inherit}
 </div>
 
 <style>
-.win{position:fixed;z-index:60;display:flex;flex-direction:column;background:var(--win);color:var(--ink);border-radius:14px;box-shadow:0 30px 70px rgba(8,8,60,.45),0 0 0 1px rgba(8,8,60,.12);max-width:calc(100vw - 24px);max-height:calc(100% - 150px);animation:pop .22s cubic-bezier(.3,1.3,.5,1)}
+.win{position:fixed;z-index:60;display:flex;flex-direction:column;resize:both;overflow:hidden;min-width:300px;min-height:180px;background:var(--win);color:var(--ink);border-radius:14px;box-shadow:0 30px 70px rgba(8,8,60,.45),0 0 0 1px rgba(8,8,60,.12);max-width:calc(100vw - 24px);max-height:calc(100% - 150px);animation:pop .22s cubic-bezier(.3,1.3,.5,1)}
 @keyframes pop{from{scale:.94;opacity:0}}
 .tb{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 14px;border-bottom:1px solid var(--line);cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;flex:none}
 .tb:active{cursor:grabbing}
@@ -113,7 +113,9 @@ a{color:inherit}
 .dots .x{background:#FF5F57}.dots .m{background:#FEBC2E}.dots .f{background:#28C840}
 .tb h2{margin:0;flex:1;font-size:14px;font-weight:600;text-align:center;padding-right:46px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tb .back{display:none}
-.wb{overflow:auto;padding:22px 24px 26px;overscroll-behavior:contain}
+.wb{flex:1;min-height:0;overflow:auto;padding:22px 24px 26px;overscroll-behavior:contain}
+.win::after{content:"";position:absolute;right:4px;bottom:4px;width:12px;height:12px;pointer-events:none;opacity:.45;background:linear-gradient(135deg,transparent 45%,currentColor 45% 52%,transparent 52% 66%,currentColor 66% 73%,transparent 73%)}
+.win[data-id=show] .wb{display:flex;flex-direction:column;padding:14px 16px 16px}
 .win.max{left:12px!important;top:44px!important;width:calc(100vw - 24px)!important;height:calc(100% - 160px)!important}
 .gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
 .gal figure{margin:0;flex:none;scroll-snap-align:start}
@@ -171,18 +173,18 @@ a{color:inherit}
 .sn-msg span{font-size:15px;opacity:.9;max-width:26ch}
 .sn-msg .btn{margin-top:8px;color:var(--ink-pop)}
 .sn-help{text-align:center;font-size:13px;color:var(--muted);margin:12px 0 0}
-.ss{display:grid;gap:12px}
-.ss-stage{position:relative;height:min(56vh,560px);border-radius:12px;overflow:hidden;background:#14142B}
+.ss{flex:1;min-height:0;display:flex;flex-direction:column;gap:12px}
+.ss-stage{position:relative;flex:1;min-height:150px;border-radius:12px;overflow:hidden;background:#14142B}
 .ss-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;opacity:0;transition:opacity .6s}
 .ss-stage img.on{opacity:1}
 .ss-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.15)}
 .ss-bar i{display:block;height:100%;width:0;background:#FFDA3A}
 .ss-bar i.run{transition:width var(--d,3.5s) linear;width:100%}
 .ss-info{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.ss-info h3{margin:0;font-size:18px;line-height:1.2}
+.ss-info h3{margin:0;font-size:16px;line-height:1.2}
 .ss-info p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
 .ss-ctl{display:flex;align-items:center;gap:8px}
-.ss-ctl button.r{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:15px;display:grid;place-items:center}
+.ss-ctl button.r{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);background:none;cursor:pointer;font-size:15px;display:grid;place-items:center}
 .ss-ctl button.r:hover{background:var(--pop);border-color:var(--pop);color:var(--ink-pop)}
 .ss-ctl output{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:4.5em;text-align:center}
 .empty{text-align:center;padding:10px 0;color:var(--muted)}
@@ -215,7 +217,8 @@ a{color:inherit}
 
 
 
-  .win{inset:0!important;width:auto!important;height:auto!important;max-width:none;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top,0px);animation:up .28s cubic-bezier(.2,.9,.3,1)}
+  .win::after{display:none}
+  .win{resize:none;inset:0!important;width:auto!important;height:auto!important;max-width:none;max-height:none;border-radius:0;padding-top:env(safe-area-inset-top,0px);animation:up .28s cubic-bezier(.2,.9,.3,1)}
   @keyframes up{from{translate:0 40px;opacity:0}}
   .tb{cursor:default;padding:12px 14px}
   .dots{display:none}
@@ -241,7 +244,7 @@ const PIEZAS=[
  {id:'kites-sls',label:'Kites SLS 2027.pdf',title:'Catálogo Kites SLS 2027',client:'Tobalcenter',format:'Catálogo PDF, 5 páginas',kind:'pdf',thumb:'t-kites.webp',x:78,y:50,
   desc:'Catálogo con los kites Duotone Rebel SLS y Evo SLS: descripción, colores disponibles, tabla de medidas y precios, accesorios y datos de contacto de la tienda.',
   imgs:[['kites-1.webp',900,1273,'Portada'],['kites-2.webp',900,1273,'Kite Rebel SLS'],['kites-3.webp',900,1273,'Kite Evo SLS'],['kites-4.webp',900,1273,'Accesorios'],['kites-5.webp',900,1273,'Contacto']]},
- {id:'goalment',label:'Goalment',title:'Goalment · Presentación de jugador',client:'Goalment',format:'Presentación, 9 slides · ES, EN e IT',kind:'folder',thumb:'t-goalment.webp',x:78,y:15,
+ {id:'goalment',show:1,label:'Goalment',title:'Goalment · Presentación de jugador',client:'Goalment',format:'Presentación, 9 slides · ES, EN e IT',kind:'folder',thumb:'t-goalment.webp',x:78,y:15,
   desc:'Presentación de jugador para clubes: perfil, trayectoria, estadísticas, rendimiento por temporada y estilo de juego, con la identidad de la agencia.',
   imgs:['Portada','Perfil con datos clave','Sobre el jugador','Trayectoria','Temporada actual','Rendimiento total','Rendimiento por temporada','Estilo de juego','Video, estadísticas y contacto'].map((c,i)=>[`goalment-${i+1}.webp`,1200,675,c])},
  {id:'euforia',label:'Euforia',title:'Revista Euforia',format:'Tapas de revista · ediciones 02 y 03',kind:'folder',thumb:'t-euforia-03.webp',x:12,y:80,
@@ -351,7 +354,7 @@ const W={
  experiencia:{t:'Experiencia',w:560,html:()=>`<ol class="tl"><li><span class="when">Ago 2018 — hoy</span><h4>Diseñador gráfico freelance</h4><span class="org">Clientes propios</span><ul><li>Contenido para redes, branding, presentaciones y media kits.</li><li>Presentaciones de jugadores para Goalment, y catálogos e historias de producto para Tobalcenter.</li></ul></li><li><span class="when">Ago 2022 — mar 2026</span><h4>Transit Analyst</h4><span class="org">Ready Set</span><ul><li>Seguimiento de datos a lo largo de flujos de producción, resolviendo inconsistencias.</li><li>Controles de calidad y verificación de la información procesada.</li></ul></li><li><span class="when">Ago 2021 — ago 2022</span><h4>Uploader</h4><span class="org">Ready Set</span><ul><li>Carga y gestión de datasets, ordenando la información para su procesamiento.</li></ul></li><li><span class="when">Dic 2020 — ago 2021</span><h4>Tagger</h4><span class="org">Ready Set</span><ul><li>Clasificación y etiquetado de información, con control de precisión.</li></ul></li></ol>`},
  contacto:{t:'Contacto',w:520,html:()=>`<p class="lead">¿Tenés un proyecto? Escribime.</p><div class="mail"><strong id="mail">barletta.feli@gmail.com</strong><button class="btn" type="button" id="copy">Copiar mail</button></div><div class="row"><a class="btn y" href="${WA}" target="_blank" rel="noopener">${wa24}WhatsApp</a><a class="btn" href="${BE}" target="_blank" rel="noopener">Behance ↗</a><a class="btn" href="https://www.linkedin.com/in/felipebarletta25/" target="_blank" rel="noopener">LinkedIn ↗</a></div>`,init:copyInit},
  snake:{t:'Snake',w:448,html:()=>`<div class="sn-top"><span>Caras comidas <b id="sc">0</b></span><span>Récord <b id="bs">0</b></span></div><div class="sn-wrap"><canvas id="sn" width="400" height="400" aria-label="Juego de la víbora"></canvas><div class="sn-msg" id="msg"></div></div><p class="sn-help">Flechas o WASD para moverte · Espacio para pausar</p>`,init:snakeInit},
- show:{t:'Presentación · todo mi material',w:820,html:()=>`<div class="ss"><div class="ss-stage" id="ssst" aria-live="polite"><img alt=""><img alt=""><div class="ss-bar"><i id="ssbar"></i></div></div><div class="ss-info"><div><h3 id="sst"></h3><p id="ssc"></p></div><div class="ss-ctl"><button class="r" type="button" id="ssp" aria-label="Anterior">←</button><button class="r" type="button" id="ssx" aria-label="Pausar">❚❚</button><button class="r" type="button" id="ssn" aria-label="Siguiente">→</button><output id="sso"></output><button class="btn y" type="button" id="sso2">Abrir proyecto</button></div></div></div>`,init:showInit},
+ show:{t:'Presentación',w:560,h:430,html:()=>`<div class="ss"><div class="ss-stage" id="ssst" aria-live="polite"><img alt=""><img alt=""><div class="ss-bar"><i id="ssbar"></i></div></div><div class="ss-info"><div><h3 id="sst"></h3><p id="ssc"></p></div><div class="ss-ctl"><button class="r" type="button" id="ssp" aria-label="Anterior">←</button><button class="r" type="button" id="ssx" aria-label="Pausar">❚❚</button><button class="r" type="button" id="ssn" aria-label="Siguiente">→</button><output id="sso"></output><button class="btn y" type="button" id="sso2">Abrir proyecto</button></div></div></div>`,init:showInit},
  papelera:{t:'Papelera',w:420,html:()=>`<div class="empty">${ic(I.trash)}<p class="lead" style="margin-bottom:6px">La papelera está vacía.</p><p style="margin:0 auto">Los bocetos que no llegan a la versión final se quedan acá, y de acá no salen.</p></div>`}
 };
 PIEZAS.forEach(p=>W[p.id]={t:p.title,w:880,html:()=>`<div class="gal" tabindex="0" aria-label="Imágenes de ${esc(p.title)}">${p.imgs.map((m,i)=>`<figure><img src="img/${m[0]}" width="${m[1]}" height="${m[2]}" alt="${esc(p.title)}: ${esc(m[3])}" ${i>1?'loading="lazy"':''} decoding="async"><figcaption>${i+1}. ${esc(m[3])}</figcaption></figure>`).join('')}</div>${p.imgs.length>1?`<div class="gnav"><button type="button" data-d="-1" aria-label="Anterior">←</button><button type="button" data-d="1" aria-label="Siguiente">→</button><output>1 / ${p.imgs.length}</output></div>`:''}<div class="meta"><div><h3>${esc(p.title)}</h3><dl>${p.client?`<dt>Cliente</dt><dd>${esc(p.client)}</dd>`:''}<dt>Formato</dt><dd>${esc(p.format)}</dd></dl></div><p>${esc(p.desc)}</p></div>`,init:galInit});
@@ -367,6 +370,7 @@ function openWin(id){
   wins.appendChild(el);open[id]=el;
   if(!mobile()){
     const w=Math.min(def.w,innerWidth-24);el.style.width=w+'px';
+    if(def.h)el.style.height=Math.min(def.h,innerHeight-170)+'px';
     const left=Math.max(12,(innerWidth-w)/2+(cascade%5)*28-56),top=Math.max(44,64+(cascade%5)*26);cascade++;
     el.style.left=left+'px';el.style.top=top+'px';
   }
@@ -444,7 +448,7 @@ function snakeInit(el){
   show('Snake','Comete mis caras sin chocar contra los bordes.','Jugar');
 }
 function showInit(el){
-  const all=[];PIEZAS.forEach(p=>p.imgs.forEach(m=>all.push({p,src:'img/'+m[0],cap:m[3]})));
+  const all=[];PIEZAS.forEach(p=>p.imgs.slice(0,p.show||p.imgs.length).forEach(m=>all.push({p,src:'img/'+m[0],cap:m[3]})));
   const imgs=[...el.querySelectorAll('#ssst img')],bar=el.querySelector('#ssbar'),t=el.querySelector('#sst'),c=el.querySelector('#ssc'),o=el.querySelector('#sso'),px=el.querySelector('#ssx');
   const D=3500;let i=-1,front=0,timer=0,playing=true;
   const pre=n=>{const im=new Image();im.src=all[(n+all.length)%all.length].src};
